@@ -5,5 +5,4 @@ metadata:
 spec:
   profile:
     displayName: Clemens Zauchner
-    email: cst.zauchner@gmail.com
   memberOf: [guests]
