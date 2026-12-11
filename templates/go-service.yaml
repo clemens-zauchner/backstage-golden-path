@@ -85,8 +85,7 @@ spec:
       name: Render the service
       action: fetch:template
       input:
-        token: ${{ secrets.USER_OAUTH_TOKEN }}
-        url: ./templates/go-service-template
+        url: ./go-service-template
         copyWithoutTemplating:
           - .github/workflows/*
         values:
