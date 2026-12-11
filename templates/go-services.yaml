@@ -29,3 +29,11 @@ spec:
           ui:options:
             catalogFilter:
               kind: Group
+  steps:
+    - id: fetch-base
+      name: Fetch Base
+      action: fetch:template
+      input:
+        url: ./template
+        values:
+          name: ${{parameters.name}}
