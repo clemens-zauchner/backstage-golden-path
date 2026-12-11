@@ -81,10 +81,23 @@ spec:
           type: string
           default: apps
   steps:
-    - id: fetch-base
-      name: Fetch Base
+    - id: fetch-skeleton
+      name: Render the service
       action: fetch:template
       input:
-        url: ./template
+        url: ./go-service-template
+        copyWithoutTemplating:
+          - .github/workflows/*
         values:
-          name: ${{parameters.name}}
+          name: ${{ parameters.name }}
+          repoOwner: ${{ (parameters.repoUrl | parseRepoUrl).owner }}
+    - id: publish
+      name: Create the repository
+      action: publish:github
+      input:
+        repoUrl: ${{ parameters.repoUrl }}
+        description: ${{ parameters.description }}
+        defaultBranch: main
+        repoVisibility: private
+        gitCommitMessage: 'feat: create ${{ parameters.name }} from the Go web service template'
+        token: ${{ secrets.USER_OAUTH_TOKEN }}
