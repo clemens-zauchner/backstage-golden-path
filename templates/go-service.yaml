@@ -13,22 +13,73 @@ spec:
   owner: group:default/beanscale-developers
   type: service
   parameters:
-    - title: Fill in some steps
+    - title: About the service
       required:
         - name
+        - description
+        - owner
       properties:
         name:
           title: Name
           type: string
-          description: Unique name of the component
+          description: Lowercase letters, digits and dashes. Becomes the repository, namespace and hostname.
+          pattern: '^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'
+          maxLength: 40
+          ui:autofocus: true
+        description:
+          title: Description
+          type: string
+          description: One sentence, shown in the catalog and the README
         owner:
           title: Owner
           type: string
-          description: Owner of the component
+          description: The team that owns the service
           ui:field: OwnerPicker
           ui:options:
             catalogFilter:
-              kind: Group
+              kind: User
+        keycloakAuth:
+          title: Add Keycloak login
+          type: boolean
+          default: true
+          description: People log in with Keycloak; the service verifies their tokens
+    - title: Repository
+      required:
+        - repoUrl
+      properties:
+        repoUrl:
+          title: Repository location
+          type: string
+          ui:field: RepoUrlPicker
+          ui:options:
+            allowedHosts:
+              - github.com
+            requestUserCredentials:
+              secretsKey: USER_OAUTH_TOKEN
+              additionalScopes:
+                github:
+                  - repo
+                  - workflow
+    - title: GitOps
+      required:
+        - gitopsOwner
+      properties:
+        gitopsOwner:
+          title: GitOps repository owner
+          type: string
+          description: GitHub user or organization of the GitOps repository
+        gitopsRepo:
+          title: GitOps repository
+          type: string
+          default: golden-path-gitops
+        gitopsBranch:
+          title: Target branch
+          type: string
+          default: main
+        gitopsPath:
+          title: Folder for Argo CD Applications
+          type: string
+          default: apps
   steps:
     - id: fetch-base
       name: Fetch Base
