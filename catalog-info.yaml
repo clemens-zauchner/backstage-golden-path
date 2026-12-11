@@ -20,3 +20,13 @@ spec:
   type: url
   targets:
     - ./config/users.yaml
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: templates
+spec:
+  type: url
+  targets:
+    - ./templates/go-service.yaml
