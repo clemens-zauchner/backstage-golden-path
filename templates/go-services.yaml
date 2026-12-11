@@ -10,6 +10,8 @@ metadata:
     - go
     - recommended
 spec:
+  owner: group:default/beanscale-developers
+  type: service
   parameters:
     - title: Fill in some steps
       required:
