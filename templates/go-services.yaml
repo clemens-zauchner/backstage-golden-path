@@ -1,0 +1,29 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: go-web-service
+  title: Go web service
+  description: >-
+    A Go web service the way BeanScale builds them: Dockerfile, CI, release-please,
+    Renovate, a WebApplication and an Argo CD Application in the GitOps repository.
+  tags:
+    - go
+    - recommended
+spec:
+  parameters:
+    - title: Fill in some steps
+      required:
+        - name
+      properties:
+        name:
+          title: Name
+          type: string
+          description: Unique name of the component
+        owner:
+          title: Owner
+          type: string
+          description: Owner of the component
+          ui:field: OwnerPicker
+          ui:options:
+            catalogFilter:
+              kind: Group
